@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MicroTask BD — অনলাইনে কাজ শিখুন, আয় করুন | Learn & Earn Online</title>
+<meta name="description" content="Bangla/English microtask training and agency work. Workers use their own accounts. Payment via bKash/Nagad.">
+<style>
+:root{--bg:#0f1226;--card:#1a1e3d;--card2:#22274d;--text:#f2f3ff;--muted:#a7abd0;--accent:#ffb020;--accent2:#2dd4a7;--danger:#ff5c7a;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:linear-gradient(160deg,#0f1226,#191d42 60%,#123);color:var(--text);min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:rgba(15,18,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2c3160}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{color:var(--text);border-color:#3a3f78;background:var(--card)}
+.lang{background:var(--accent);color:#1a1400!important;font-weight:700}
+main{max-width:1080px;margin:auto;padding:28px 18px 60px}
+.hero{text-align:center;padding:36px 10px 8px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.25}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:640px;margin:14px auto;font-size:16px;line-height:1.7}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.badge{background:var(--card);border:1px solid #2c3160;padding:8px 16px;border-radius:999px;font-size:13px}
+.badge b{color:var(--accent2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid #2c3160;border-radius:var(--radius);padding:22px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p{color:var(--muted);line-height:1.65;font-size:14px}
+.card .icon{font-size:30px;margin-bottom:10px}
+section.page{display:none}section.page.active{display:block}
+h2.title{font-size:26px;margin:10px 0 6px}
+.sub{color:var(--muted);margin-bottom:20px;line-height:1.6}
+form.card{display:grid;gap:14px;max-width:560px}
+label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{background:#12153a;border:1px solid #343a70;color:var(--text);border-radius:10px;padding:12px 14px;font-size:15px;width:100%;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.btn{background:var(--accent);color:#1a1400;border:0;padding:13px 22px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #3a3f78}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn.green{background:var(--accent2);color:#04231a}
+.btn.red{background:var(--danger);color:#2b000a}
+.msg{padding:12px 16px;border-radius:10px;font-size:14px;display:none;line-height:1.6}
+.msg.ok{display:block;background:#0c3527;border:1px solid var(--accent2)}
+.msg.err{display:block;background:#3a0f1c;border:1px solid var(--danger)}
+.task{background:var(--card);border:1px solid #2c3160;border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.task h3{font-size:17px;margin-bottom:6px}
+.task p{color:var(--muted);font-size:14px;line-height:1.65;white-space:pre-line}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tag{background:#12153a;border:1px solid #343a70;padding:5px 12px;border-radius:999px;font-size:12px}
+.tag.pay{color:var(--accent);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:44px 16px;border:1px dashed #3a3f78;border-radius:var(--radius);line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 8px;border-bottom:1px solid #2c3160;text-align:left;vertical-align:top;word-break:break-word}
+th{color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid #2c3160;border-radius:var(--radius);padding:8px 14px;margin-bottom:20px}
+.pill{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.pending{background:#4a3800;color:var(--accent)}.pill.approved{background:#0c3527;color:var(--accent2)}.pill.rejected{background:#3a0f1c;color:var(--danger)}.pill.paid{background:#123a5c;color:#6fc3ff}
+.note{background:#2a2305;border:1px solid #6b5600;border-radius:var(--radius);padding:16px 20px;font-size:14px;line-height:1.7;color:#ffe9a8;margin-top:24px}
+footer{border-top:1px solid #2c3160;padding:26px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){.nav nav{margin-left:0}.hero{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">MicroTask <span>BD</span></div>
+  <nav>
+    <button data-page="home" class="active" data-bn="হোম" data-en="Home">হোম</button>
+    <button data-page="tasks" data-bn="কাজের তালিকা" data-en="Tasks">কাজের তালিকা</button>
+    <button data-page="join" data-bn="যোগ দিন" data-en="Join">যোগ দিন</button>
+    <button data-page="proof" data-bn="প্রুফ জমা" data-en="Submit Proof">প্রুফ জমা</button>
+    <button data-page="mywork" data-bn="আমার কাজ" data-en="My Work">আমার কাজ</button>
+    <button data-page="admin" data-bn="অ্যাডমিন" data-en="Admin">অ্যাডমিন</button>
+    <button class="lang" id="langBtn">EN</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <h1 data-bn="অনলাইনে কাজ <span>শিখুন</span>, নিজের অ্যাকাউন্টে <span>আয় করুন</span>" data-en="Learn online work, <span>earn</span> with your <span>own account</span>">অনলাইনে কাজ <span>শিখুন</span>, নিজের অ্যাকাউন্টে <span>আয় করুন</span></h1>
+    <p data-bn="আমরা আপনাকে ধাপে ধাপে গাইড করি — কোন কাজ কীভাবে করতে হয়, প্রুফ কীভাবে দিতে হয়। প্রতিটি ওয়ার্কার নিজের অ্যাকাউন্টে নিজে কাজ করেন, এটাই নিরাপদ ও নিয়মসম্মত পথ। পেমেন্ট বিকাশ/নগদে।" data-en="We guide you step by step — how to do each task and submit proof. Every worker works on their own account: the safe, rule-compliant way. Payment via bKash/Nagad.">আমরা আপনাকে ধাপে ধাপে গাইড করি — কোন কাজ কীভাবে করতে হয়, প্রুফ কীভাবে দিতে হয়। প্রতিটি ওয়ার্কার নিজের অ্যাকাউন্টে নিজে কাজ করেন, এটাই নিরাপদ ও নিয়মসম্মত পথ। পেমেন্ট বিকাশ/নগদে।</p>
+    <div class="badges">
+      <span class="badge">✅ <b data-bn="নিজের অ্যাকাউন্ট" data-en="Own account">নিজের অ্যাকাউন্ট</b></span>
+      <span class="badge">💸 <b>bKash / Nagad</b></span>
+      <span class="badge">🇧🇩 <b data-bn="বাংলা গাইড" data-en="Bangla guide">বাংলা গাইড</b></span>
+      <span class="badge">🎓 <b data-bn="ফ্রি ট্রেনিং" data-en="Free training">ফ্রি ট্রেনিং</b></span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">📝</div><h3 data-bn="১. যোগ দিন" data-en="1. Join">১. যোগ দিন</h3><p data-bn="নাম, মোবাইল আর বিকাশ/নগদ নম্বর দিয়ে ফ্রি রেজিস্ট্রেশন করুন। একটি ওয়ার্কার কোড পাবেন।" data-en="Register free with your name, mobile and bKash/Nagad number. You get a worker code.">নাম, মোবাইল আর বিকাশ/নগদ নম্বর দিয়ে ফ্রি রেজিস্ট্রেশন করুন। একটি ওয়ার্কার কোড পাবেন।</p></div>
+    <div class="card"><div class="icon">🎯</div><h3 data-bn="২. কাজ বেছে নিন" data-en="2. Pick a task">২. কাজ বেছে নিন</h3><p data-bn="কাজের তালিকা থেকে পছন্দের কাজ নিন। প্রতিটি কাজে ধাপে ধাপে নির্দেশনা দেওয়া থাকে।" data-en="Choose from the task board. Every task includes step-by-step instructions.">কাজের তালিকা থেকে পছন্দের কাজ নিন। প্রতিটি কাজে ধাপে ধাপে নির্দেশনা দেওয়া থাকে।</p></div>
+    <div class="card"><div class="icon">📸</div><h3 data-bn="৩. প্রুফ জমা দিন" data-en="3. Submit proof">৩. প্রুফ জমা দিন</h3><p data-bn="কাজ শেষে স্ক্রিনশট লিংক বা প্রুফ লিংক জমা দিন। আমরা যাচাই করে অনুমোদন দেব।" data-en="Submit your screenshot/proof link. We verify and approve.">কাজ শেষে স্ক্রিনশট লিংক বা প্রুফ লিংক জমা দিন। আমরা যাচাই করে অনুমোদন দেব।</p></div>
+    <div class="card"><div class="icon">💰</div><h3 data-bn="৪. পেমেন্ট নিন" data-en="4. Get paid">৪. পেমেন্ট নিন</h3><p data-bn="অনুমোদিত কাজের টাকা সরাসরি আপনার বিকাশ/নগদে পাঠানো হবে।" data-en="Approved work is paid straight to your bKash/Nagad.">অনুমোদিত কাজের টাকা সরাসরি আপনার বিকাশ/নগদে পাঠানো হবে।</p></div>
+  </div>
+  <div class="note" data-bn="⚠️ সততা ও নিয়ম: প্রতিটি ওয়ার্কার নিজের অ্যাকাউন্টে নিজে কাজ করবেন। অন্যের অ্যাকাউন্টে কাজ করা, ফেক রিভিউ/সাবস্ক্রাইব, বট বা অটোমেশন — এসব আমরা করি না এবং শেখাইও না। এতে অ্যাকাউন্ট নিরাপদ থাকে।" data-en="⚠️ Honesty & rules: every worker works personally on their own account. We do not do or teach work on others' accounts, fake reviews/subscribes, bots or automation. This keeps accounts safe.">⚠️ সততা ও নিয়ম: প্রতিটি ওয়ার্কার নিজের অ্যাকাউন্টে নিজে কাজ করবেন। অন্যের অ্যাকাউন্টে কাজ করা, ফেক রিভিউ/সাবস্ক্রাইব, বট বা অটোমেশন — এসব আমরা করি না এবং শেখাইও না। এতে অ্যাকাউন্ট নিরাপদ থাকে।</div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="page-tasks">
+  <h2 class="title" data-bn="কাজের তালিকা" data-en="Task Board">কাজের তালিকা</h2>
+  <p class="sub" data-bn="পছন্দের কাজটি বেছে নিন, নির্দেশনা অনুযায়ী নিজের অ্যাকাউন্টে কাজ করুন, তারপর প্রুফ জমা দিন।" data-en="Pick a task, do it on your own account following the steps, then submit proof.">পছন্দের কাজটি বেছে নিন, নির্দেশনা অনুযায়ী নিজের অ্যাকাউন্টে কাজ করুন, তারপর প্রুফ জমা দিন।</p>
+  <div id="taskList"></div>
+</section>
+
+<!-- JOIN -->
+<section class="page" id="page-join">
+  <h2 class="title" data-bn="ওয়ার্কার হিসেবে যোগ দিন" data-en="Join as a Worker">ওয়ার্কার হিসেবে যোগ দিন</h2>
+  <p class="sub" data-bn="ফ্রি রেজিস্ট্রেশন। তথ্য শুধু পেমেন্ট ও যোগাযোগের জন্য ব্যবহার হবে।" data-en="Free registration. Your info is used only for payment and contact.">ফ্রি রেজিস্ট্রেশন। তথ্য শুধু পেমেন্ট ও যোগাযোগের জন্য ব্যবহার হবে।</p>
+  <form class="card" id="joinForm">
+    <label><span data-bn="আপনার নাম *" data-en="Your name *">আপনার নাম *</span><input required id="jName" placeholder="e.g. Rahim Uddin"></label>
+    <label><span data-bn="মোবাইল / ইমেইল *" data-en="Mobile / Email *">মোবাইল / ইমেইল *</span><input required id="jContact" placeholder="01XXXXXXXXX"></label>
+    <label><span data-bn="পেমেন্ট মাধ্যম" data-en="Payment method">পেমেন্ট মাধ্যম</span>
+      <select id="jPayMethod"><option>bKash</option><option>Nagad</option></select></label>
+    <label><span data-bn="বিকাশ/নগদ নম্বর *" data-en="bKash/Nagad number *">বিকাশ/নগদ নম্বর *</span><input required id="jPayNumber" placeholder="01XXXXXXXXX"></label>
+    <label><span data-bn="PIN সেট করুন (৪ সংখ্যা) *" data-en="Set a PIN (4 digits) *">PIN সেট করুন (৪ সংখ্যা) *</span><input required id="jPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"></label>
+    <div class="msg" id="joinMsg"></div>
+    <button class="btn" type="submit" data-bn="রেজিস্ট্রেশন করুন" data-en="Register">রেজিস্ট্রেশন করুন</button>
+  </form>
+</section>
+
+<!-- PROOF -->
+<section class="page" id="page-proof">
+  <h2 class="title" data-bn="প্রুফ জমা দিন" data-en="Submit Proof">প্রুফ জমা দিন</h2>
+  <p class="sub" data-bn="কাজ শেষ হলে ওয়ার্কার কোড, কাজ ও প্রুফ লিংক দিন।" data-en="After finishing, enter your worker code, task and proof link.">কাজ শেষ হলে ওয়ার্কার কোড, কাজ ও প্রুফ লিংক দিন।</p>
+  <form class="card" id="proofForm">
+    <label><span data-bn="ওয়ার্কার কোড *" data-en="Worker code *">ওয়ার্কার কোড *</span><input required id="pCode" placeholder="W-XXXX"></label>
+    <label><span data-bn="কাজ *" data-en="Task *">কাজ *</span><select required id="pTask"></select></label>
+    <label><span data-bn="প্রুফ লিংক (স্ক্রিনশট/ড্রাইভ) *" data-en="Proof link (screenshot/drive) *">প্রুফ লিংক (স্ক্রিনশট/ড্রাইভ) *</span><input required id="pLink" type="url" placeholder="https://..."></label>
+    <label><span data-bn="নোট (ঐচ্ছিক)" data-en="Note (optional)">নোট (ঐচ্ছিক)</span><textarea id="pNote" rows="2"></textarea></label>
+    <div class="msg" id="proofMsg"></div>
+    <button class="btn" type="submit" data-bn="জমা দিন" data-en="Submit">জমা দিন</button>
+  </form>
+</section>
+
+<!-- MY WORK -->
+<section class="page" id="page-mywork">
+  <h2 class="title" data-bn="আমার কাজ ও আয়" data-en="My Work & Earnings">আমার কাজ ও আয়</h2>
+  <p class="sub" data-bn="ওয়ার্কার কোড দিয়ে আপনার জমা, অনুমোদন ও পেমেন্ট দেখুন।" data-en="Enter your worker code to see submissions, approvals and payments.">ওয়ার্কার কোড দিয়ে আপনার জমা, অনুমোদন ও পেমেন্ট দেখুন।</p>
+  <form class="card" id="myForm" style="max-width:420px">
+    <label><span data-bn="ওয়ার্কার কোড" data-en="Worker code">ওয়ার্কার কোড</span><input required id="mCode" placeholder="W-XXXX"></label>
+    <button class="btn" type="submit" data-bn="দেখুন" data-en="View">দেখুন</button>
+  </form>
+  <div id="myResult" style="margin-top:20px"></div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="page-admin">
+  <h2 class="title" data-bn="অ্যাডমিন" data-en="Admin">অ্যাডমিন</h2>
+  <p class="sub" data-bn="শুধুমাত্র অ্যাডমিনের জন্য। PIN দিয়ে প্রবেশ করুন।" data-en="Admin only. Enter PIN to continue.">শুধুমাত্র অ্যাডমিনের জন্য। PIN দিয়ে প্রবেশ করুন।</p>
+  <form class="card" id="adminLogin" style="max-width:420px">
+    <label><span data-bn="অ্যাডমিন PIN" data-en="Admin PIN">অ্যাডমিন PIN</span><input required id="aPin" type="password" inputmode="numeric"></label>
+    <div class="msg" id="adminMsg"></div>
+    <button class="btn" type="submit" data-bn="প্রবেশ" data-en="Enter">প্রবেশ</button>
+  </form>
+  <div id="adminPanel" style="display:none">
+    <h3 style="margin:24px 0 12px" data-bn="নতুন কাজ যোগ করুন" data-en="Add a new task">নতুন কাজ যোগ করুন</h3>
+    <form class="card" id="taskForm">
+      <label><span data-bn="কাজের নাম *" data-en="Task title *">কাজের নাম *</span><input required id="tTitle"></label>
+      <label><span data-bn="বিবরণ ও ধাপ *" data-en="Description & steps *">বিবরণ ও ধাপ *</span><textarea required id="tDesc" rows="4" placeholder="1. ...&#10;2. ...&#10;3. Proof: screenshot link"></textarea></label>
+      <div class="row">
+        <label style="flex:1"><span data-bn="পেমেন্ট (৳) *" data-en="Pay (৳) *">পেমেন্ট (৳) *</span><input required id="tPay" type="number" min="0" step="any"></label>
+        <label style="flex:1"><span data-bn="সময় (মিনিট)" data-en="Time (minutes)">সময় (মিনিট)</span><input id="tTime" type="number" min="0"></label>
+        <label style="flex:1"><span data-bn="স্লট" data-en="Slots">স্লট</span><input id="tSlots" type="number" min="1" value="10"></label>
+      </div>
+      <button class="btn" type="submit" data-bn="কাজ প্রকাশ করুন" data-en="Publish task">কাজ প্রকাশ করুন</button>
+    </form>
+    <h3 style="margin:28px 0 12px" data-bn="জমা দেওয়া প্রুফ" data-en="Submitted proofs">জমা দেওয়া প্রুফ</h3>
+    <div class="tablewrap"><table><thead><tr><th>Worker</th><th>Task</th><th>Proof</th><th>Status</th><th>Action</th></tr></thead><tbody id="proofTable"></tbody></table></div>
+    <h3 style="margin:28px 0 12px" data-bn="ওয়ার্কার তালিকা" data-en="Workers">ওয়ার্কার তালিকা</h3>
+    <div class="tablewrap"><table><thead><tr><th>Code</th><th>Name</th><th>Contact</th><th>Payment</th><th>Joined</th></tr></thead><tbody id="workerTable"></tbody></table></div>
+    <div class="row">
+      <button class="btn ghost small" id="exportBtn" data-bn="ডেটা এক্সপোর্ট (JSON)" data-en="Export data (JSON)">ডেটা এক্সপোর্ট (JSON)</button>
+      <button class="btn ghost small" id="adminLogout" data-bn="লগআউট" data-en="Logout">লগআউট</button>
+    </div>
+  </div>
+</section>
+
+<div class="note" id="backendNote" data-bn="ℹ️ নোট: এই পাবলিক সংস্করণে ডেটা আপাতত ব্রাউজারের localStorage-এ থাকে (একই ডিভাইসে)। সব ওয়ার্কারের ডেটা এক জায়গায় রাখতে Supabase/Firebase ব্যাকএন্ড যোগ করা হবে — তখন সবার রেজিস্ট্রেশন, প্রুফ ও পেমেন্ট একসাথে দেখা যাবে।" data-en="ℹ️ Note: in this public version data is stored in browser localStorage (same device) for now. A Supabase/Firebase backend will be added so all workers' registrations, proofs and payments live in one place.">ℹ️ নোট: এই পাবলিক সংস্করণে ডেটা আপাতত ব্রাউজারের localStorage-এ থাকে (একই ডিভাইসে)। সব ওয়ার্কারের ডেটা এক জায়গায় রাখতে Supabase/Firebase ব্যাকএন্ড যোগ করা হবে — তখন সবার রেজিস্ট্রেশন, প্রুফ ও পেমেন্ট একসাথে দেখা যাবে।</div>
+</main>
+
+<footer>
+  MicroTask BD — <span data-bn="নিজের অ্যাকাউন্টে কাজ, সৎ পথে আয়।" data-en="Work on your own account, earn honestly.">নিজের অ্যাকাউন্টে কাজ, সৎ পথে আয়।</span><br>
+  © 2026 MicroTask BD
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang=localStorage.getItem('mt_lang')||'bn';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('mt_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('mt_'+k,JSON.stringify(v))}};
+let workers=store.get('workers',[]),tasks=store.get('tasks',[]),proofs=store.get('proofs',[]);
+const save=()=>{store.set('workers',workers);store.set('tasks',tasks);store.set('proofs',proofs)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=(bn,en)=>lang==='bn'?bn:en;
+// Change this PIN before sharing admin access:
+const ADMIN_PIN='1234';
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$('[data-bn]').forEach(el=>{el.innerHTML=el.dataset[lang]});
+  $('#langBtn').textContent=lang==='bn'?'EN':'বাংলা';
+  renderTasks();renderProofOptions();renderAdmin();
+}
+$('#langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';localStorage.setItem('mt_lang',lang);applyLang()};
+
+$$('.nav button[data-page]').forEach(b=>b.onclick=()=>{
+  $$('.nav button[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  $$('section.page').forEach(s=>s.classList.remove('active'));
+  $('#page-'+b.dataset.page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+});
+function goto(page){document.querySelector(`[data-page="${page}"]`).click()}
+
+function renderTasks(){
+  const el=$('#taskList');
+  if(!tasks.length){el.innerHTML=`<div class="empty">🗂️<br>${T('এখনো কোনো কাজ প্রকাশ হয়নি। শীঘ্রই নতুন কাজ আসছে — যোগ দিয়ে রাখুন!','No tasks published yet. New tasks coming soon — join now to be ready!')}</div>`;return}
+  el.innerHTML=tasks.map(t=>`<div class="task"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
+    <div class="meta"><span class="tag pay">৳${esc(t.pay)}</span>${t.time?`<span class="tag">⏱ ${esc(t.time)} ${T('মিনিট','min')}</span>`:''}<span class="tag">👥 ${esc(t.slots)} ${T('স্লট','slots')}</span></div>
+    <button class="btn small" onclick="pickTask('${t.id}')">${T('এই কাজের প্রুফ জমা দিন','Submit proof for this task')}</button></div>`).join('');
+}
+window.pickTask=id=>{goto('proof');$('#pTask').value=id};
+function renderProofOptions(){
+  $('#pTask').innerHTML=tasks.length?tasks.map(t=>`<option value="${t.id}">${esc(t.title)} — ৳${esc(t.pay)}</option>`).join(''):`<option value="">${T('কোনো কাজ নেই','No tasks')}</option>`;
+}
+
+$('#joinForm').onsubmit=e=>{e.preventDefault();
+  const contact=$('#jContact').value.trim();
+  if(workers.some(w=>w.contact===contact)){show('#joinMsg','err',T('এই মোবাইল/ইমেইল দিয়ে আগেই রেজিস্ট্রেশন হয়েছে।','This mobile/email is already registered.'));return}
+  const code='W-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  workers.push({code,name:$('#jName').value.trim(),contact,payMethod:$('#jPayMethod').value,payNumber:$('#jPayNumber').value.trim(),pin:$('#jPin').value,joined:new Date().toISOString().slice(0,10)});
+  save();e.target.reset();
+  show('#joinMsg','ok',T(`✅ রেজিস্ট্রেশন সফল! আপনার ওয়ার্কার কোড: <b>${code}</b> — এটি লিখে রাখুন, প্রুফ জমা ও আয় দেখতে লাগবে।`,`✅ Registered! Your worker code: <b>${code}</b> — save it for proof submission and earnings.`));
+};
+function show(sel,type,html){const m=$(sel);m.className='msg '+type;m.innerHTML=html}
+
+$('#proofForm').onsubmit=e=>{e.preventDefault();
+  const code=$('#pCode').value.trim().toUpperCase(),taskId=$('#pTask').value;
+  if(!workers.some(w=>w.code===code)){show('#proofMsg','err',T('ওয়ার্কার কোড পাওয়া যায়নি। আগে যোগ দিন।','Worker code not found. Please join first.'));return}
+  if(!taskId){show('#proofMsg','err',T('কোনো কাজ নির্বাচন করা হয়নি।','No task selected.'));return}
+  if(proofs.some(p=>p.code===code&&p.taskId===taskId&&p.status!=='rejected')){show('#proofMsg','err',T('এই কাজের প্রুফ আগেই জমা দিয়েছেন।','You already submitted proof for this task.'));return}
+  proofs.push({id:Date.now().toString(36),code,taskId,link:$('#pLink').value.trim(),note:$('#pNote').value.trim(),status:'pending',date:new Date().toISOString().slice(0,10)});
+  save();e.target.reset();renderProofOptions();
+  show('#proofMsg','ok',T('✅ প্রুফ জমা হয়েছে! যাচাই শেষে অনুমোদন ও পেমেন্ট জানানো হবে।','✅ Proof submitted! Approval and payment will follow verification.'));
+};
+
+$('#myForm').onsubmit=e=>{e.preventDefault();
+  const code=$('#mCode').value.trim().toUpperCase(),w=workers.find(x=>x.code===code),el=$('#myResult');
+  if(!w){el.innerHTML=`<div class="empty">${T('ওয়ার্কার কোড পাওয়া যায়নি।','Worker code not found.')}</div>`;return}
+  const mine=proofs.filter(p=>p.code===code);
+  const earned=mine.filter(p=>p.status==='approved'||p.status==='paid').reduce((s,p)=>s+(+((tasks.find(t=>t.id===p.taskId)||{}).pay)||0),0);
+  const paid=mine.filter(p=>p.status==='paid').reduce((s,p)=>s+(+((tasks.find(t=>t.id===p.taskId)||{}).pay)||0),0);
+  el.innerHTML=`<div class="grid" style="margin:0 0 18px">
+    <div class="card"><h3>${esc(w.name)}</h3><p>${esc(w.code)} · ${esc(w.payMethod)} ${esc(w.payNumber)}</p></div>
+    <div class="card"><h3>৳${earned}</h3><p>${T('অনুমোদিত আয়','Approved earnings')}</p></div>
+    <div class="card"><h3>৳${paid}</h3><p>${T('পরিশোধিত','Paid out')}</p></div></div>
+  ${mine.length?`<div class="tablewrap"><table><thead><tr><th>${T('কাজ','Task')}</th><th>${T('তারিখ','Date')}</th><th>Status</th></tr></thead><tbody>
+    ${mine.map(p=>`<tr><td>${esc((tasks.find(t=>t.id===p.taskId)||{}).title||'—')}</td><td>${esc(p.date)}</td><td><span class="pill ${p.status}">${p.status}</span></td></tr>`).join('')}
+  </tbody></table></div>`:`<div class="empty">${T('এখনো কোনো প্রুফ জমা দেননি।','No proofs submitted yet.')}</div>`}`;
+};
+
+let admin=false;
+$('#adminLogin').onsubmit=e=>{e.preventDefault();
+  if($('#aPin').value!==ADMIN_PIN){show('#adminMsg','err',T('ভুল PIN।','Wrong PIN.'));return}
+  admin=true;$('#adminLogin').style.display='none';$('#adminPanel').style.display='block';renderAdmin();
+};
+$('#adminLogout').onclick=()=>{admin=false;$('#adminPanel').style.display='none';$('#adminLogin').style.display='grid';$('#aPin').value=''};
+$('#taskForm').onsubmit=e=>{e.preventDefault();
+  tasks.unshift({id:Date.now().toString(36),title:$('#tTitle').value.trim(),desc:$('#tDesc').value.trim(),pay:$('#tPay').value,time:$('#tTime').value,slots:$('#tSlots').value||10});
+  save();e.target.reset();renderTasks();renderProofOptions();alert(T('কাজ প্রকাশ হয়েছে ✅','Task published ✅'));
+};
+function renderAdmin(){
+  if(!admin)return;
+  $('#proofTable').innerHTML=proofs.length?proofs.map(p=>{const w=workers.find(x=>x.code===p.code)||{},t=tasks.find(x=>x.id===p.taskId)||{};
+    return `<tr><td>${esc(p.code)}<br>${esc(w.name||'')}<br>${esc(w.payMethod||'')} ${esc(w.payNumber||'')}</td>
+    <td>${esc(t.title||'—')}<br>৳${esc(t.pay||'')}</td>
+    <td><a href="${esc(p.link)}" target="_blank" rel="noopener" style="color:var(--accent2)">${T('প্রুফ দেখুন','View proof')}</a>${p.note?`<br>${esc(p.note)}`:''}</td>
+    <td><span class="pill ${p.status}">${p.status}</span></td>
+    <td><div class="row">
+      <button class="btn small green" onclick="setStatus('${p.id}','approved')">${T('অনুমোদন','Approve')}</button>
+      <button class="btn small red" onclick="setStatus('${p.id}','rejected')">${T('বাতিল','Reject')}</button>
+      <button class="btn small" onclick="setStatus('${p.id}','paid')">${T('পেইড','Paid')}</button>
+    </div></td></tr>`}).join(''):`<tr><td colspan="5">${T('কোনো প্রুফ নেই','No proofs')}</td></tr>`;
+  $('#workerTable').innerHTML=workers.length?workers.map(w=>`<tr><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.contact)}</td><td>${esc(w.payMethod)} ${esc(w.payNumber)}</td><td>${esc(w.joined)}</td></tr>`).join(''):`<tr><td colspan="5">${T('কোনো ওয়ার্কার নেই','No workers')}</td></tr>`;
+}
+window.setStatus=(id,status)=>{const p=proofs.find(x=>x.id===id);if(p){p.status=status;save();renderAdmin()}};
+$('#exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({workers:workers.map(({pin,...w})=>w),tasks,proofs},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='microtask-data.json';a.click();
+};
+applyLang();
+</script>
+</body>
+</html>
